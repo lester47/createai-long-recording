@@ -29,7 +29,12 @@ import {
   GraphLineWeight,
   graphLineWeightOptions,
 } from "../settings";
-import { useSettings } from "../store";
+import { useSettings, useStore } from "../store";
+import {
+  dataWindowSeconds,
+  defaultRecordingDurationSeconds,
+  recordingDurationOptions,
+} from "../project-utils";
 import { previewGraphData } from "../utils/preview-graph-data";
 import { ConfirmDialog } from "@microbit/ui";
 import RecordingGraph from "./RecordingGraph";
@@ -64,6 +69,10 @@ export const SettingsDialog = ({
   finalFocusRef,
 }: SettingsDialogProps) => {
   const [settings, setSettings] = useSettings();
+  const dataWindow = useStore((s) => s.dataWindow);
+  const projectHasRecordings = useStore((s) =>
+    s.actions.some((a) => a.recordings.length > 0)
+  );
   const { logging } = useDeployment();
   const intl = useIntl();
   // Show the analytics toggle only when the native consent flow is the
@@ -184,6 +193,40 @@ export const SettingsDialog = ({
               }
             >
               {options.graphLineWeight}
+            </NativeSelectField>
+            <NativeSelectField
+              id="recordingDuration"
+              label={intl.formatMessage({ id: "recording-duration" })}
+              labelPosition="side"
+              wrapperCss={{ width: "28ch" }}
+              value={String(
+                settings.recordingDurationSeconds ??
+                  defaultRecordingDurationSeconds
+              )}
+              onChange={(e) =>
+                setSettings({
+                  recordingDurationSeconds: Number(e.currentTarget.value),
+                })
+              }
+              helperText={
+                projectHasRecordings ? (
+                  <FormattedMessage
+                    id="recording-duration-fixed-helper"
+                    values={{ seconds: dataWindowSeconds(dataWindow) }}
+                  />
+                ) : (
+                  <FormattedMessage id="recording-duration-helper" />
+                )
+              }
+            >
+              {recordingDurationOptions.map((seconds) => (
+                <option key={seconds} value={seconds}>
+                  {intl.formatMessage(
+                    { id: "recording-duration-seconds" },
+                    { seconds }
+                  )}
+                </option>
+              ))}
             </NativeSelectField>
             <VStack alignItems="flex-start" w="full">
               <Text>

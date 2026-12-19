@@ -26,6 +26,18 @@
   "name-action-hint": {
     "defaultMessage": "Name an action you want CreateAI to recognize, like ‘waving’ or ‘jumping’"
   },
+  "recording-duration": {
+    "defaultMessage": "Recording length"
+  },
+  "recording-duration-fixed-helper": {
+    "defaultMessage": "This project's recordings are {seconds, plural, one {# second} other {# seconds}} long. Start a new project or delete all recordings to change it."
+  },
+  "recording-duration-helper": {
+    "defaultMessage": "Longer recordings suit slower actions. Applies to projects with no recordings yet."
+  },
+  "recording-duration-seconds": {
+    "defaultMessage": "{seconds, plural, one {# second} other {# seconds}}"
+  },
   "tour-dataSamples-actions-common-content": {
     "defaultMessage": "An action is the type of movement you want the machine learning model to recognize e.g. ‘waving’ or ‘clapping’."
   },

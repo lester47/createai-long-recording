@@ -652,7 +652,7 @@
     "description": "Data samples page title"
   },
   "data-samples-tooltip": {
-    "defaultMessage": "Short collections of movement data lasting 1 second. Your data samples are only stored on your computer, they do not get sent to anyone else.",
+    "defaultMessage": "Short collections of movement data. Their length (1 to 10 seconds) is set in Settings. Your data samples are only stored on your computer, they do not get sent to anyone else.",
     "description": "Tooltip for data samples heading"
   },
   "default-project-name": {
@@ -1586,6 +1586,22 @@
   "recording-data-for-numbered": {
     "defaultMessage": "Record {sample} of {numSamples} for action \"{action}\"",
     "description": "Text in recording dialog"
+  },
+  "recording-duration": {
+    "defaultMessage": "Recording length",
+    "description": "Recording length setting label"
+  },
+  "recording-duration-fixed-helper": {
+    "defaultMessage": "This project's recordings are {seconds, plural, one {# second} other {# seconds}} long. Start a new project or delete all recordings to change it.",
+    "description": "Recording length helper when the project already has recordings"
+  },
+  "recording-duration-helper": {
+    "defaultMessage": "Longer recordings suit slower actions. Applies to projects with no recordings yet.",
+    "description": "Recording length helper text"
+  },
+  "recording-duration-seconds": {
+    "defaultMessage": "{seconds, plural, one {# second} other {# seconds}}",
+    "description": "Recording length option"
   },
   "recording-fingerprint-label": {
     "defaultMessage": "heatmap showing micro:bit x, y, z accelerometer data features for one recording",

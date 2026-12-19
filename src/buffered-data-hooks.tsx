@@ -45,7 +45,8 @@ export const useBufferedData = (): BufferedData => {
  * window only after the previous one has been saved, so this needs to cover
  * a window plus a slow save, for any project's data window.
  */
-const bufferedSampleCapacity = 512;
+// Enough for the longest recording (10 s at 20 ms) plus headroom.
+const bufferedSampleCapacity = 1024;
 
 const useBufferedDataInternal = (): BufferedData => {
   const bufferRef = useRef<BufferedData>(undefined);

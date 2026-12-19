@@ -173,6 +173,7 @@ export const defaultSettings: Settings = {
   graphColorScheme: "default",
   graphLineScheme: "solid",
   graphLineWeight: "default",
+  recordingDurationSeconds: 3,
 };
 
 export type GraphColorScheme = "default" | "color-blind-1" | "color-blind-2";
@@ -202,6 +203,11 @@ export interface Settings {
   graphColorScheme: GraphColorScheme;
   graphLineScheme: GraphLineScheme;
   graphLineWeight: GraphLineWeight;
+  /**
+   * Length of each recording in seconds. Only applies to projects that have
+   * no recordings yet, as all recordings in a project must be the same length.
+   */
+  recordingDurationSeconds?: number;
   /**
    * The micro:bit Bluetooth name, used to filter for a specific device during pairing.
    * Set from user input (Bluetooth pattern dialog) or derived from USB device ID after flashing.

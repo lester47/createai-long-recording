@@ -29,6 +29,47 @@ export const currentDataWindow: DataWindow = {
   deviceSamplesLength: 50, // Number of samples required at 20 ms intervals for 1 second of data.
 };
 
+/**
+ * Recording lengths (in seconds) offered in the settings dialog.
+ * The micro:bit samples the accelerometer every 20 ms, so each extra second
+ * adds 50 samples per axis to the window the model sees.
+ */
+export const recordingDurationOptions = [1, 2, 3, 4, 5, 6, 8, 10] as const;
+export const defaultRecordingDurationSeconds = 3;
+export const maxRecordingDurationSeconds = 10;
+
+const samplesPerSecond = 1000 / currentDataWindow.deviceSamplesPeriod;
+
+/**
+ * Data window for a recording of the given length in seconds.
+ * One second gives exactly `currentDataWindow`, so existing projects are
+ * unaffected.
+ */
+export const createDataWindow = (seconds: number): DataWindow => {
+  const s = Math.min(
+    maxRecordingDurationSeconds,
+    Math.max(1, Math.round(seconds))
+  );
+  if (s === 1) {
+    return currentDataWindow;
+  }
+  return {
+    duration: s * 1000 - 10,
+    // Same tolerance for dropped samples as the 1 second window (88%).
+    minSamples: Math.floor(
+      (currentDataWindow.minSamples / currentDataWindow.deviceSamplesLength) *
+        s *
+        samplesPerSecond
+    ),
+    deviceSamplesPeriod: currentDataWindow.deviceSamplesPeriod,
+    deviceSamplesLength: s * samplesPerSecond,
+  };
+};
+
+/** Recording length in whole seconds for a data window. */
+export const dataWindowSeconds = (dataWindow: DataWindow): number =>
+  Math.max(1, Math.round(dataWindow.duration / 1000));
+
 export const legacyDataWindow: DataWindow = {
   duration: 1800,
   minSamples: 80,

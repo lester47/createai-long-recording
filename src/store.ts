@@ -65,8 +65,10 @@ import {
 import { isNativePlatform } from "./platform";
 import {
   createUntitledProject,
+  createDataWindow,
   currentDataWindow,
   DataWindow,
+  defaultRecordingDurationSeconds,
   legacyDataWindow,
   migrateLegacyActionDataAndAssignNewIds,
   renameProject,
@@ -301,6 +303,11 @@ export interface Actions {
   trainModel(): Promise<boolean>;
   removeModel(): void;
   setSettings(update: Partial<Settings>): Promise<void>;
+  /**
+   * Apply the recording length from settings to the open project if it has
+   * no recordings yet.
+   */
+  syncDataWindowWithSettings(): void;
   setLanguage(languageId: string): Promise<void>;
 
   /**
@@ -509,10 +516,43 @@ const createMlStore = (logging: Logging) => {
           };
           const timestamp = Date.now();
           set({ settings: updatedSettings, timestamp }, false, "setSettings");
+          if (
+            updatedSettings.recordingDurationSeconds !==
+            settings.recordingDurationSeconds
+          ) {
+            get().syncDataWindowWithSettings();
+          }
           await storageWriteWithErrHandling(
             () => storage.updateSettings(updatedSettings),
             "settings"
           );
+        },
+
+        syncDataWindowWithSettings() {
+          const { actions, dataWindow, settings, project, projectEdited } =
+            get();
+          if (actions.some((a) => a.recordings.length > 0)) {
+            // Recordings fix the window for this project.
+            return;
+          }
+          const newDataWindow = getDataWindowFromActions(
+            actions,
+            settings.recordingDurationSeconds
+          );
+          if (newDataWindow.duration === dataWindow.duration) {
+            return;
+          }
+          set({
+            dataWindow: newDataWindow,
+            model: undefined,
+            ...updateProject(
+              project,
+              projectEdited,
+              actions,
+              undefined,
+              newDataWindow
+            ),
+          });
         },
 
         async setLanguage(languageId: string) {
@@ -562,7 +602,10 @@ const createMlStore = (logging: Logging) => {
             {
               id,
               actions,
-              dataWindow: currentDataWindow,
+              dataWindow: createDataWindow(
+                get().settings.recordingDurationSeconds ??
+                  defaultRecordingDurationSeconds
+              ),
               model: undefined,
               project: newProject,
               projectEdited,
@@ -653,7 +696,10 @@ const createMlStore = (logging: Logging) => {
           projectSessionStorage.setProjectId(id);
           set({
             // Get data window from actions on app load.
-            dataWindow: getDataWindowFromActions(persistedData.actions),
+            dataWindow: getDataWindowFromActions(
+              persistedData.actions,
+              get().settings.recordingDurationSeconds
+            ),
             appEditNeedsFlushToEditor: true,
             isEditorOpen: false,
             ...persistedData,
@@ -708,7 +754,10 @@ const createMlStore = (logging: Logging) => {
                 return {
                   id: undefined,
                   actions: [],
-                  dataWindow: currentDataWindow,
+                  dataWindow: createDataWindow(
+                    get().settings.recordingDurationSeconds ??
+                      defaultRecordingDurationSeconds
+                  ),
                   model: undefined,
                   project: createUntitledProject(),
                   projectEdited: false,
@@ -743,7 +792,10 @@ const createMlStore = (logging: Logging) => {
                 return {
                   id: undefined,
                   actions: [],
-                  dataWindow: currentDataWindow,
+                  dataWindow: createDataWindow(
+                    get().settings.recordingDurationSeconds ??
+                      defaultRecordingDurationSeconds
+                  ),
                   model: undefined,
                   project: createUntitledProject(),
                   projectEdited: false,
@@ -774,7 +826,10 @@ const createMlStore = (logging: Logging) => {
           set({
             id: undefined,
             actions: [],
-            dataWindow: currentDataWindow,
+            dataWindow: createDataWindow(
+              get().settings.recordingDurationSeconds ??
+                defaultRecordingDurationSeconds
+            ),
             model: undefined,
             project: untitledProject,
             projectEdited: false,
@@ -876,8 +931,14 @@ const createMlStore = (logging: Logging) => {
             remainingActions.length === 0
               ? [createFirstAction()]
               : remainingActions;
-          const newDataWindow =
-            remainingActions.length === 0 ? currentDataWindow : dataWindow;
+          const newDataWindow = remainingActions.some(
+            (a) => a.recordings.length > 0
+          )
+            ? dataWindow
+            : getDataWindowFromActions(
+                [],
+                get().settings.recordingDurationSeconds
+              );
           const updatedProject = updateProject(
             project,
             projectEdited,
@@ -1066,7 +1127,12 @@ const createMlStore = (logging: Logging) => {
             0
           );
           const newDataWindow =
-            numRecordings === 0 ? currentDataWindow : dataWindow;
+            numRecordings === 0
+              ? getDataWindowFromActions(
+                  [],
+                  get().settings.recordingDurationSeconds
+                )
+              : dataWindow;
           const updatedProject = updateProject(
             project,
             projectEdited,
@@ -1101,18 +1167,22 @@ const createMlStore = (logging: Logging) => {
         async deleteAllActions() {
           const { id, project, projectEdited } = get();
           const actions = [createFirstAction()];
+          const newDataWindow = getDataWindowFromActions(
+            [],
+            get().settings.recordingDurationSeconds
+          );
           const updatedProject = updateProject(
             project,
             projectEdited,
             actions,
             undefined,
-            currentDataWindow
+            newDataWindow
           );
           const timestamp = Date.now();
           set({
             actions,
             hint: getHint(actions, false),
-            dataWindow: currentDataWindow,
+            dataWindow: newDataWindow,
             model: undefined,
             hasMoved: true,
             ...updatedProject,
@@ -1170,7 +1240,10 @@ const createMlStore = (logging: Logging) => {
             }
           });
           const timestamp = Date.now();
-          const dataWindow = getDataWindowFromActions(newActionsWithIcons);
+          const dataWindow = getDataWindowFromActions(
+            newActionsWithIcons,
+            get().settings.recordingDurationSeconds
+          );
           const updatedProject = updateProject(
             project,
             projectEdited,
@@ -2070,11 +2143,29 @@ const createMlStore = (logging: Logging) => {
 
 export const useStore = createMlStore(deployment.logging);
 
-const getDataWindowFromActions = (actions: ActionData[]): DataWindow => {
+/**
+ * The data window is fixed by the recordings a project already has. Only a
+ * project without recordings uses the recording length from settings.
+ */
+export const getDataWindowFromActions = (
+  actions: ActionData[],
+  preferredSeconds: number = defaultRecordingDurationSeconds
+): DataWindow => {
   const dataLength = actions.flatMap((a) => a.recordings)[0]?.data.x.length;
-  return dataLength >= legacyDataWindow.minSamples
-    ? legacyDataWindow
-    : currentDataWindow;
+  if (dataLength === undefined) {
+    return createDataWindow(preferredSeconds);
+  }
+  if (dataLength < legacyDataWindow.minSamples) {
+    return currentDataWindow;
+  }
+  // Legacy (1.8 s at 25 ms) recordings have 80-89 samples; a 2 second
+  // recording at 20 ms has close to 100.
+  if (dataLength < 90) {
+    return legacyDataWindow;
+  }
+  return createDataWindow(
+    dataLength / (1000 / currentDataWindow.deviceSamplesPeriod)
+  );
 };
 
 const loadModelFromStorage = async (id: string) => {
@@ -2299,4 +2390,5 @@ export const getAllProjectsFromStorage = async (): Promise<boolean> => {
 export const loadSettingsFromStorage = async () => {
   const settings = await storage.getSettings();
   useStore.setState({ settings, settingsLoaded: true });
+  useStore.getState().syncDataWindowWithSettings();
 };
