@@ -1,3 +1,13 @@
-<svg width="4" height="3" viewBox="0 0 4 3" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="4" height="3" fill="#D9D9D9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e44c9"/><stop offset="1" stop-color="#5a2390"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#g)"/>
+<circle cx="340" cy="50" r="70" fill="#fff" opacity=".08"/><circle cx="40" cy="270" r="90" fill="#fff" opacity=".07"/>
+
+<rect x="135" y="85" width="130" height="130" rx="18" fill="#ffffff"/>
+<rect x="165" y="115" width="70" height="70" rx="8" fill="#8e44c9"/>
+<text x="200" y="162" font-family="Arial, sans-serif" font-weight="bold" font-size="32" fill="#fff" text-anchor="middle">AI</text>
+<g stroke="#ffffff" stroke-width="8" stroke-linecap="round">
+<line x1="165" y1="85" x2="165" y2="60"/><line x1="200" y1="85" x2="200" y2="60"/><line x1="235" y1="85" x2="235" y2="60"/>
+<line x1="165" y1="215" x2="165" y2="240"/><line x1="200" y1="215" x2="200" y2="240"/><line x1="235" y1="215" x2="235" y2="240"/>
+<line x1="135" y1="120" x2="110" y2="120"/><line x1="135" y1="180" x2="110" y2="180"/><line x1="265" y1="120" x2="290" y2="120"/><line x1="265" y1="180" x2="290" y2="180"/></g>
 </svg>
