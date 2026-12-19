@@ -111,6 +111,7 @@ const RecordingDialog = ({
               id,
               data,
               createdAt: Date.now(),
+              duration: dataWindow.duration,
             });
           },
           onState: setState,

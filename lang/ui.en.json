@@ -652,7 +652,7 @@
     "description": "Data samples page title"
   },
   "data-samples-tooltip": {
-    "defaultMessage": "Short collections of movement data. Their length (1 to 10 seconds) is set in Settings. Your data samples are only stored on your computer, they do not get sent to anyone else.",
+    "defaultMessage": "Short collections of movement data. Their length (1.0 to 2.0 seconds) is set in Settings. Your data samples are only stored on your computer, they do not get sent to anyone else.",
     "description": "Tooltip for data samples heading"
   },
   "default-project-name": {
@@ -1592,15 +1592,15 @@
     "description": "Recording length setting label"
   },
   "recording-duration-fixed-helper": {
-    "defaultMessage": "This project's recordings are {seconds, plural, one {# second} other {# seconds}} long. Start a new project or delete all recordings to change it.",
+    "defaultMessage": "This project's recordings are {seconds} seconds long. Start a new project or delete all recordings to change it.",
     "description": "Recording length helper when the project already has recordings"
   },
   "recording-duration-helper": {
-    "defaultMessage": "Longer recordings suit slower actions. Applies to projects with no recordings yet.",
+    "defaultMessage": "Use a length that fits your longest action. Applies to projects with no recordings yet.",
     "description": "Recording length helper text"
   },
   "recording-duration-seconds": {
-    "defaultMessage": "{seconds, plural, one {# second} other {# seconds}}",
+    "defaultMessage": "{seconds} seconds",
     "description": "Recording length option"
   },
   "recording-fingerprint-label": {

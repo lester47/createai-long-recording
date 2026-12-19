@@ -65,10 +65,10 @@ import {
 import { isNativePlatform } from "./platform";
 import {
   createUntitledProject,
+  clampRecordingDuration,
   createDataWindow,
   currentDataWindow,
   DataWindow,
-  defaultRecordingDurationSeconds,
   legacyDataWindow,
   migrateLegacyActionDataAndAssignNewIds,
   renameProject,
@@ -603,8 +603,7 @@ const createMlStore = (logging: Logging) => {
               id,
               actions,
               dataWindow: createDataWindow(
-                get().settings.recordingDurationSeconds ??
-                  defaultRecordingDurationSeconds
+                clampRecordingDuration(get().settings.recordingDurationSeconds)
               ),
               model: undefined,
               project: newProject,
@@ -755,8 +754,9 @@ const createMlStore = (logging: Logging) => {
                   id: undefined,
                   actions: [],
                   dataWindow: createDataWindow(
-                    get().settings.recordingDurationSeconds ??
-                      defaultRecordingDurationSeconds
+                    clampRecordingDuration(
+                      get().settings.recordingDurationSeconds
+                    )
                   ),
                   model: undefined,
                   project: createUntitledProject(),
@@ -793,8 +793,9 @@ const createMlStore = (logging: Logging) => {
                   id: undefined,
                   actions: [],
                   dataWindow: createDataWindow(
-                    get().settings.recordingDurationSeconds ??
-                      defaultRecordingDurationSeconds
+                    clampRecordingDuration(
+                      get().settings.recordingDurationSeconds
+                    )
                   ),
                   model: undefined,
                   project: createUntitledProject(),
@@ -827,8 +828,7 @@ const createMlStore = (logging: Logging) => {
             id: undefined,
             actions: [],
             dataWindow: createDataWindow(
-              get().settings.recordingDurationSeconds ??
-                defaultRecordingDurationSeconds
+              clampRecordingDuration(get().settings.recordingDurationSeconds)
             ),
             model: undefined,
             project: untitledProject,
@@ -2149,22 +2149,29 @@ export const useStore = createMlStore(deployment.logging);
  */
 export const getDataWindowFromActions = (
   actions: ActionData[],
-  preferredSeconds: number = defaultRecordingDurationSeconds
+  preferredSeconds?: number
 ): DataWindow => {
-  const dataLength = actions.flatMap((a) => a.recordings)[0]?.data.x.length;
-  if (dataLength === undefined) {
-    return createDataWindow(preferredSeconds);
+  const recordings = actions.flatMap((a) => a.recordings);
+  if (recordings.length === 0) {
+    return createDataWindow(clampRecordingDuration(preferredSeconds));
   }
+  const withDuration = recordings.find((r) => typeof r.duration === "number");
+  if (withDuration?.duration) {
+    return createDataWindow((withDuration.duration + 10) / 1000);
+  }
+  // Recordings without a stored duration were made with whole-second
+  // windows (1 s in the original app, 2-10 s in earlier versions of this
+  // fork) or the legacy 1.8 s window. Use the longest recording as samples
+  // can be dropped.
+  const dataLength = Math.max(...recordings.map((r) => r.data.x.length));
   if (dataLength < legacyDataWindow.minSamples) {
     return currentDataWindow;
   }
-  // Legacy (1.8 s at 25 ms) recordings have 80-89 samples; a 2 second
-  // recording at 20 ms has close to 100.
   if (dataLength < 90) {
     return legacyDataWindow;
   }
   return createDataWindow(
-    dataLength / (1000 / currentDataWindow.deviceSamplesPeriod)
+    Math.round(dataLength / (1000 / currentDataWindow.deviceSamplesPeriod))
   );
 };
 

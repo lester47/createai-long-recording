@@ -173,7 +173,7 @@ export const defaultSettings: Settings = {
   graphColorScheme: "default",
   graphLineScheme: "solid",
   graphLineWeight: "default",
-  recordingDurationSeconds: 3,
+  recordingDurationSeconds: 2,
 };
 
 export type GraphColorScheme = "default" | "color-blind-1" | "color-blind-2";

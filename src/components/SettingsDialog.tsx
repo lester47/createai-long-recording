@@ -31,8 +31,8 @@ import {
 } from "../settings";
 import { useSettings, useStore } from "../store";
 import {
+  clampRecordingDuration,
   dataWindowSeconds,
-  defaultRecordingDurationSeconds,
   recordingDurationOptions,
 } from "../project-utils";
 import { previewGraphData } from "../utils/preview-graph-data";
@@ -199,10 +199,9 @@ export const SettingsDialog = ({
               label={intl.formatMessage({ id: "recording-duration" })}
               labelPosition="side"
               wrapperCss={{ width: "28ch" }}
-              value={String(
-                settings.recordingDurationSeconds ??
-                  defaultRecordingDurationSeconds
-              )}
+              value={clampRecordingDuration(
+                settings.recordingDurationSeconds
+              ).toFixed(1)}
               onChange={(e) =>
                 setSettings({
                   recordingDurationSeconds: Number(e.currentTarget.value),
@@ -212,7 +211,9 @@ export const SettingsDialog = ({
                 projectHasRecordings ? (
                   <FormattedMessage
                     id="recording-duration-fixed-helper"
-                    values={{ seconds: dataWindowSeconds(dataWindow) }}
+                    values={{
+                      seconds: dataWindowSeconds(dataWindow).toFixed(1),
+                    }}
                   />
                 ) : (
                   <FormattedMessage id="recording-duration-helper" />
@@ -220,10 +221,10 @@ export const SettingsDialog = ({
               }
             >
               {recordingDurationOptions.map((seconds) => (
-                <option key={seconds} value={seconds}>
+                <option key={seconds} value={seconds.toFixed(1)}>
                   {intl.formatMessage(
                     { id: "recording-duration-seconds" },
-                    { seconds }
+                    { seconds: seconds.toFixed(1) }
                   )}
                 </option>
               ))}

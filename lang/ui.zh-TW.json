@@ -396,7 +396,7 @@
     "defaultMessage": "數據樣本"
   },
   "data-samples-tooltip": {
-    "defaultMessage": "簡短的移動數據集合，長度（1 到 10 秒）可在設定中調整。您的數據樣本僅儲存在您的電腦上，不會發送給其他任何人。"
+    "defaultMessage": "簡短的移動數據集合，長度（1.0 到 2.0 秒）可在設定中調整。您的數據樣本僅儲存在您的電腦上，不會發送給其他任何人。"
   },
   "default-project-name": {
     "defaultMessage": "未命名"
@@ -1035,7 +1035,7 @@
     "defaultMessage": "這個專案的錄音長度是 {seconds} 秒。開新專案或刪除所有錄音後才能變更。"
   },
   "recording-duration-helper": {
-    "defaultMessage": "較長的錄音適合較慢的動作。只套用在還沒有錄音的專案。"
+    "defaultMessage": "選一個剛好能涵蓋你最長動作的長度。只套用在還沒有錄音的專案。"
   },
   "recording-duration-seconds": {
     "defaultMessage": "{seconds} 秒"

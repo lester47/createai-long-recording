@@ -30,13 +30,13 @@
     "defaultMessage": "Recording length"
   },
   "recording-duration-fixed-helper": {
-    "defaultMessage": "This project's recordings are {seconds, plural, one {# second} other {# seconds}} long. Start a new project or delete all recordings to change it."
+    "defaultMessage": "This project's recordings are {seconds} seconds long. Start a new project or delete all recordings to change it."
   },
   "recording-duration-helper": {
-    "defaultMessage": "Longer recordings suit slower actions. Applies to projects with no recordings yet."
+    "defaultMessage": "Use a length that fits your longest action. Applies to projects with no recordings yet."
   },
   "recording-duration-seconds": {
-    "defaultMessage": "{seconds, plural, one {# second} other {# seconds}}"
+    "defaultMessage": "{seconds} seconds"
   },
   "tour-dataSamples-actions-common-content": {
     "defaultMessage": "An action is the type of movement you want the machine learning model to recognize e.g. ‘waving’ or ‘clapping’."

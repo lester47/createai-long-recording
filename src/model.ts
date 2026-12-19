@@ -32,6 +32,11 @@ export interface RecordingData {
   id: string;
   data: XYZData;
   createdAt: number;
+  /**
+   * Length of the recording window in milliseconds (DataWindow.duration).
+   * Absent for recordings made before recording length was configurable.
+   */
+  duration?: number;
 }
 
 export interface Action {
