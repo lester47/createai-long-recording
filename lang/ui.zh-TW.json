@@ -920,6 +920,234 @@
   "other-tabs-heading": {
     "defaultMessage": "使用 WebUSB 連線"
   },
+  "pose-button": {
+    "defaultMessage": "鏡頭骨架"
+  },
+  "pose-button-on": {
+    "defaultMessage": "鏡頭骨架（開啟中）"
+  },
+  "pose-camera-start": {
+    "defaultMessage": "開啟鏡頭"
+  },
+  "pose-camera-stop": {
+    "defaultMessage": "關閉鏡頭"
+  },
+  "pose-device": {
+    "defaultMessage": "鏡頭"
+  },
+  "pose-device-default": {
+    "defaultMessage": "預設鏡頭"
+  },
+  "pose-flag-correct-direction": {
+    "defaultMessage": "標成正確，但揮拍方向和其他正確樣本差 {degrees}°"
+  },
+  "pose-flag-correct-follow": {
+    "defaultMessage": "標成正確，但收拍位置離其他正確樣本很遠"
+  },
+  "pose-flag-correct-shake": {
+    "defaultMessage": "標成正確，但手腕方向反轉 {count} 次（一般 {typical} 次），像手腕亂甩"
+  },
+  "pose-flag-correct-too-small": {
+    "defaultMessage": "標成正確，但揮幅偏小（只有正確動作的 {percent}%），像「太小」"
+  },
+  "pose-flag-direction-same": {
+    "defaultMessage": "標成方向錯誤，但揮拍方向和正確動作只差 {degrees}°"
+  },
+  "pose-flag-few-frames": {
+    "defaultMessage": "只有 {frames} 幀偵測到人"
+  },
+  "pose-flag-follow-complete": {
+    "defaultMessage": "標成收拍不完整，但收拍位置和正確樣本差不多"
+  },
+  "pose-flag-low-detection": {
+    "defaultMessage": "只有 {percent}% 的幀偵測到人"
+  },
+  "pose-flag-no-person": {
+    "defaultMessage": "畫面裡沒有人"
+  },
+  "pose-flag-no-pose": {
+    "defaultMessage": "沒有骨架（錄的時候鏡頭沒開）"
+  },
+  "pose-flag-outlier": {
+    "defaultMessage": "和同類別其他樣本差很多：{metrics}"
+  },
+  "pose-flag-ready-has-swing": {
+    "defaultMessage": "標成預備，但有明顯揮拍（揮幅是正確動作的 {percent}%）"
+  },
+  "pose-flag-shake-none": {
+    "defaultMessage": "標成手腕亂甩，但手腕只反轉 {count} 次（正確樣本約 {typical} 次）"
+  },
+  "pose-flag-small-not-small": {
+    "defaultMessage": "標成太小，但揮幅有正確動作的 {percent}%"
+  },
+  "pose-flag-swing-at-edge": {
+    "defaultMessage": "揮拍碰到錄音的開頭或結尾，可能被切掉一段"
+  },
+  "pose-flag-wrist-hidden": {
+    "defaultMessage": "揮拍手腕常被擋住或出畫面"
+  },
+  "pose-hand": {
+    "defaultMessage": "揮拍手"
+  },
+  "pose-hand-left": {
+    "defaultMessage": "左手"
+  },
+  "pose-hand-right": {
+    "defaultMessage": "右手"
+  },
+  "pose-live-info": {
+    "defaultMessage": "{fps} 幀/秒 · {detected, select, yes {偵測到人（可見度 {visibility}%）} other {沒有偵測到人}}"
+  },
+  "pose-metric-elbow-range": {
+    "defaultMessage": "肘角變化"
+  },
+  "pose-metric-finish": {
+    "defaultMessage": "收拍位置"
+  },
+  "pose-metric-peak-speed": {
+    "defaultMessage": "峰值速度"
+  },
+  "pose-metric-swing-duration": {
+    "defaultMessage": "揮拍時間"
+  },
+  "pose-metric-wrist-path": {
+    "defaultMessage": "手腕軌跡"
+  },
+  "pose-mirror": {
+    "defaultMessage": "鏡像預覽"
+  },
+  "pose-model": {
+    "defaultMessage": "骨架模型"
+  },
+  "pose-model-full": {
+    "defaultMessage": "Full（較準）"
+  },
+  "pose-model-lite": {
+    "defaultMessage": "Lite（較快）"
+  },
+  "pose-panel-hide": {
+    "defaultMessage": "隱藏鏡頭面板"
+  },
+  "pose-panel-label": {
+    "defaultMessage": "鏡頭骨架"
+  },
+  "pose-panel-placeholder": {
+    "defaultMessage": "開啟鏡頭後，每錄一筆樣本都會同時存一份骨架。請站到上半身和揮拍手臂都在畫面裡的位置。"
+  },
+  "pose-panel-title": {
+    "defaultMessage": "鏡頭骨架同步錄製"
+  },
+  "pose-privacy": {
+    "defaultMessage": "影像只在這台電腦處理，不上傳也不存檔；只有骨架點座標會跟樣本一起保存。"
+  },
+  "pose-quality-few-frames": {
+    "defaultMessage": "偵測到人的幀數太少：骨架不可靠"
+  },
+  "pose-quality-no-person": {
+    "defaultMessage": "畫面裡沒有人：這筆樣本沒有可用的骨架"
+  },
+  "pose-quality-wrist-hidden": {
+    "defaultMessage": "揮拍手腕常被擋住或出畫面"
+  },
+  "pose-recording-none": {
+    "defaultMessage": "這筆樣本沒有骨架（鏡頭未開啟）"
+  },
+  "pose-recording-ok": {
+    "defaultMessage": "骨架已記錄（偵測率 {percent}%）"
+  },
+  "pose-review-button": {
+    "defaultMessage": "骨架檢查"
+  },
+  "pose-review-delete": {
+    "defaultMessage": "刪除「{action}」第 {number} 筆"
+  },
+  "pose-review-export": {
+    "defaultMessage": "下載骨架摘要（CSV）"
+  },
+  "pose-review-help": {
+    "defaultMessage": "滑鼠移到骨架上（或點一下）可以播放。規則是初步估計：被標出代表值得再看一次，不一定錯。刪除樣本無法復原。"
+  },
+  "pose-review-metrics": {
+    "defaultMessage": "偵測 {detected}% · 手腕軌跡 {path} · 峰值速度 {speed} m/s · 反轉 {reversals} 次 · 收拍距離 {finish} · 肘角變化 {elbow}°"
+  },
+  "pose-review-no-correct-class": {
+    "defaultMessage": "沒有以 1（正確）開頭的動作名稱，所以無法檢查標籤。請依教練擴充的規則用 0～6 開頭命名，例如「1正手正確」。"
+  },
+  "pose-review-no-reference": {
+    "defaultMessage": "「正確」類別至少要有 3 筆有骨架的樣本，才能檢查標籤；在那之前只檢查拍攝品質。"
+  },
+  "pose-review-none": {
+    "defaultMessage": "沒有要顯示的樣本"
+  },
+  "pose-review-ok": {
+    "defaultMessage": "骨架和標籤相符"
+  },
+  "pose-review-only-flagged": {
+    "defaultMessage": "只顯示需要確認的樣本"
+  },
+  "pose-review-reference": {
+    "defaultMessage": "以「正確」類別的 {count} 筆樣本為基準（手腕軌跡中位數 {path} 肩寬，手腕峰值速度 {speed} 公尺/秒）。"
+  },
+  "pose-review-sample": {
+    "defaultMessage": "第 {number} 筆 · {time}"
+  },
+  "pose-review-summary": {
+    "defaultMessage": "共 {total} 筆樣本，{withPose} 筆有骨架，{flagged} 筆需要確認。"
+  },
+  "pose-review-thumbnail-label": {
+    "defaultMessage": "「{action}」第 {number} 筆的骨架"
+  },
+  "pose-review-title": {
+    "defaultMessage": "用骨架檢查樣本"
+  },
+  "pose-role-correct": {
+    "defaultMessage": "1 正確"
+  },
+  "pose-role-direction": {
+    "defaultMessage": "3 方向錯誤"
+  },
+  "pose-role-follow": {
+    "defaultMessage": "5 收拍不完整"
+  },
+  "pose-role-other": {
+    "defaultMessage": "6 其他"
+  },
+  "pose-role-ready": {
+    "defaultMessage": "0 預備"
+  },
+  "pose-role-shake": {
+    "defaultMessage": "4 手腕亂甩"
+  },
+  "pose-role-small": {
+    "defaultMessage": "2 太小"
+  },
+  "pose-role-unknown": {
+    "defaultMessage": "（名稱不是 0～6 開頭：只檢查拍攝品質）"
+  },
+  "pose-status-error-insecure": {
+    "defaultMessage": "這個瀏覽器或網址不能使用鏡頭，請用 Chrome 或 Edge 開 https 網址。"
+  },
+  "pose-status-error-no-camera": {
+    "defaultMessage": "找不到鏡頭。"
+  },
+  "pose-status-error-other": {
+    "defaultMessage": "鏡頭啟動失敗：{message}"
+  },
+  "pose-status-error-permission": {
+    "defaultMessage": "鏡頭權限被拒絕：請點網址列左側的鏡頭圖示改成「允許」後重試。"
+  },
+  "pose-status-model": {
+    "defaultMessage": "載入骨架模型中…"
+  },
+  "pose-status-off": {
+    "defaultMessage": "鏡頭未開啟，新樣本不會有骨架。"
+  },
+  "pose-status-permission": {
+    "defaultMessage": "等待鏡頭權限…（瀏覽器上方若跳出詢問，請按「允許」）"
+  },
+  "pose-status-running": {
+    "defaultMessage": "骨架同步中（{delegate}）"
+  },
   "privacy": {
     "defaultMessage": "隱私權政策"
   },

@@ -1443,6 +1443,310 @@
     "defaultMessage": "Connect using WebUSB",
     "description": "Connection error dialog"
   },
+  "pose-button": {
+    "defaultMessage": "Camera skeleton",
+    "description": "Data samples page button that opens the camera skeleton panel"
+  },
+  "pose-button-on": {
+    "defaultMessage": "Camera skeleton (on)",
+    "description": "Camera skeleton button label while the camera is on"
+  },
+  "pose-camera-start": {
+    "defaultMessage": "Turn on camera",
+    "description": "Button"
+  },
+  "pose-camera-stop": {
+    "defaultMessage": "Turn off camera",
+    "description": "Button"
+  },
+  "pose-device": {
+    "defaultMessage": "Camera",
+    "description": "Select label"
+  },
+  "pose-device-default": {
+    "defaultMessage": "Default camera",
+    "description": "Option"
+  },
+  "pose-flag-correct-direction": {
+    "defaultMessage": "Labelled correct, but swings {degrees}° away from the usual direction",
+    "description": "Flag"
+  },
+  "pose-flag-correct-follow": {
+    "defaultMessage": "Labelled correct, but the finish is far from the usual position",
+    "description": "Flag"
+  },
+  "pose-flag-correct-shake": {
+    "defaultMessage": "Labelled correct, but the wrist changes direction {count} times (typical {typical})",
+    "description": "Flag"
+  },
+  "pose-flag-correct-too-small": {
+    "defaultMessage": "Labelled correct, but the swing is small ({percent}% of a typical correct swing)",
+    "description": "Flag"
+  },
+  "pose-flag-direction-same": {
+    "defaultMessage": "Labelled wrong direction, but swings within {degrees}° of the correct direction",
+    "description": "Flag"
+  },
+  "pose-flag-few-frames": {
+    "defaultMessage": "Only {frames} frames with a person",
+    "description": "Flag"
+  },
+  "pose-flag-follow-complete": {
+    "defaultMessage": "Labelled incomplete follow-through, but the finish looks like the correct samples",
+    "description": "Flag"
+  },
+  "pose-flag-low-detection": {
+    "defaultMessage": "Person detected in only {percent}% of frames",
+    "description": "Flag"
+  },
+  "pose-flag-no-person": {
+    "defaultMessage": "No person in view",
+    "description": "Flag"
+  },
+  "pose-flag-no-pose": {
+    "defaultMessage": "No skeleton (recorded with the camera off)",
+    "description": "Flag"
+  },
+  "pose-flag-outlier": {
+    "defaultMessage": "Very different from the rest of this class: {metrics}",
+    "description": "Flag; metrics is a list of metric names"
+  },
+  "pose-flag-ready-has-swing": {
+    "defaultMessage": "Labelled ready, but has a swing ({percent}% of a typical correct swing)",
+    "description": "Flag"
+  },
+  "pose-flag-shake-none": {
+    "defaultMessage": "Labelled wrist flick, but the wrist changes direction only {count} times (correct samples: {typical})",
+    "description": "Flag"
+  },
+  "pose-flag-small-not-small": {
+    "defaultMessage": "Labelled too small, but the swing is {percent}% of a typical correct swing",
+    "description": "Flag"
+  },
+  "pose-flag-swing-at-edge": {
+    "defaultMessage": "The swing touches the start or end of the recording: it may have been cut off",
+    "description": "Flag"
+  },
+  "pose-flag-wrist-hidden": {
+    "defaultMessage": "Hitting wrist often hidden or out of view",
+    "description": "Flag"
+  },
+  "pose-hand": {
+    "defaultMessage": "Hitting hand",
+    "description": "Select label"
+  },
+  "pose-hand-left": {
+    "defaultMessage": "Left",
+    "description": "Option"
+  },
+  "pose-hand-right": {
+    "defaultMessage": "Right",
+    "description": "Option"
+  },
+  "pose-live-info": {
+    "defaultMessage": "{fps} fps · {detected, select, yes {person {visibility}% visible} other {no person}}",
+    "description": "Live camera info"
+  },
+  "pose-metric-elbow-range": {
+    "defaultMessage": "elbow range",
+    "description": "Metric name"
+  },
+  "pose-metric-finish": {
+    "defaultMessage": "finish position",
+    "description": "Metric name"
+  },
+  "pose-metric-peak-speed": {
+    "defaultMessage": "peak speed",
+    "description": "Metric name"
+  },
+  "pose-metric-swing-duration": {
+    "defaultMessage": "swing duration",
+    "description": "Metric name"
+  },
+  "pose-metric-wrist-path": {
+    "defaultMessage": "wrist path",
+    "description": "Metric name"
+  },
+  "pose-mirror": {
+    "defaultMessage": "Mirror preview",
+    "description": "Switch label; only affects the preview"
+  },
+  "pose-model": {
+    "defaultMessage": "Skeleton model",
+    "description": "Select label"
+  },
+  "pose-model-full": {
+    "defaultMessage": "Full (more accurate)",
+    "description": "Option"
+  },
+  "pose-model-lite": {
+    "defaultMessage": "Lite (faster)",
+    "description": "Option"
+  },
+  "pose-panel-hide": {
+    "defaultMessage": "Hide camera panel",
+    "description": "Button to hide the camera panel (the camera keeps running)"
+  },
+  "pose-panel-label": {
+    "defaultMessage": "Camera skeleton",
+    "description": "Accessible label for the floating camera panel"
+  },
+  "pose-panel-placeholder": {
+    "defaultMessage": "Turn on the camera to record a skeleton with every data sample. Stand so your whole upper body and hitting arm are in view.",
+    "description": "Camera panel placeholder while the camera is off"
+  },
+  "pose-panel-title": {
+    "defaultMessage": "Camera skeleton",
+    "description": "Camera panel heading"
+  },
+  "pose-privacy": {
+    "defaultMessage": "Video is processed on this computer and never uploaded or saved. Only skeleton points are stored with your samples.",
+    "description": "Camera privacy note"
+  },
+  "pose-quality-few-frames": {
+    "defaultMessage": "Too few frames with a person: the skeleton is unreliable",
+    "description": "Skeleton quality"
+  },
+  "pose-quality-no-person": {
+    "defaultMessage": "No person in view: this sample has no usable skeleton",
+    "description": "Skeleton quality"
+  },
+  "pose-quality-wrist-hidden": {
+    "defaultMessage": "The hitting wrist was often hidden or out of view",
+    "description": "Skeleton quality"
+  },
+  "pose-recording-none": {
+    "defaultMessage": "No skeleton for this sample (camera off)",
+    "description": "Shown in the recording dialog"
+  },
+  "pose-recording-ok": {
+    "defaultMessage": "Skeleton recorded ({percent}% of frames detected)",
+    "description": "Shown in the recording dialog after a sample"
+  },
+  "pose-review-button": {
+    "defaultMessage": "Check skeletons",
+    "description": "Data samples page button that opens the skeleton check dialog"
+  },
+  "pose-review-delete": {
+    "defaultMessage": "Delete {action} sample {number}",
+    "description": "Delete button label"
+  },
+  "pose-review-export": {
+    "defaultMessage": "Download skeleton summary (CSV)",
+    "description": "Button"
+  },
+  "pose-review-help": {
+    "defaultMessage": "Hover over or click a skeleton to play it. The rules are starting guesses: a flag means look at the sample, not that it is wrong. Deleting a sample can't be undone.",
+    "description": "Help text"
+  },
+  "pose-review-metrics": {
+    "defaultMessage": "Detected {detected}% · wrist path {path} · peak speed {speed} m/s · reversals {reversals} · finish distance {finish} · elbow range {elbow}°",
+    "description": "Metrics line"
+  },
+  "pose-review-no-correct-class": {
+    "defaultMessage": "No action name starts with 1 (correct), so labels can't be checked. Name actions 0-6 as in the coach extension, for example 1正手正確.",
+    "description": "No correct class"
+  },
+  "pose-review-no-reference": {
+    "defaultMessage": "Record at least 3 correct samples with the camera on to check labels. Until then only camera quality is checked.",
+    "description": "No reference"
+  },
+  "pose-review-none": {
+    "defaultMessage": "No samples to show",
+    "description": "Empty list"
+  },
+  "pose-review-ok": {
+    "defaultMessage": "Skeleton matches the label",
+    "description": "No flags"
+  },
+  "pose-review-only-flagged": {
+    "defaultMessage": "Show only samples that need a look",
+    "description": "Switch"
+  },
+  "pose-review-reference": {
+    "defaultMessage": "Compared with {count} samples in the correct class (typical wrist path {path} shoulder widths, peak wrist speed {speed} m/s).",
+    "description": "Reference description"
+  },
+  "pose-review-sample": {
+    "defaultMessage": "Sample {number} · {time}",
+    "description": "Sample heading; number counts from the newest"
+  },
+  "pose-review-summary": {
+    "defaultMessage": "{total} samples, {withPose} with a skeleton, {flagged} need a look.",
+    "description": "Dialog summary"
+  },
+  "pose-review-thumbnail-label": {
+    "defaultMessage": "Skeleton of {action} sample {number}",
+    "description": "Thumbnail label"
+  },
+  "pose-review-title": {
+    "defaultMessage": "Check samples with the camera skeleton",
+    "description": "Dialog heading"
+  },
+  "pose-role-correct": {
+    "defaultMessage": "1 correct",
+    "description": "Class role"
+  },
+  "pose-role-direction": {
+    "defaultMessage": "3 wrong direction",
+    "description": "Class role"
+  },
+  "pose-role-follow": {
+    "defaultMessage": "5 incomplete follow-through",
+    "description": "Class role"
+  },
+  "pose-role-other": {
+    "defaultMessage": "6 other",
+    "description": "Class role"
+  },
+  "pose-role-ready": {
+    "defaultMessage": "0 ready",
+    "description": "Class role"
+  },
+  "pose-role-shake": {
+    "defaultMessage": "4 wrist flick",
+    "description": "Class role"
+  },
+  "pose-role-small": {
+    "defaultMessage": "2 too small",
+    "description": "Class role"
+  },
+  "pose-role-unknown": {
+    "defaultMessage": "(name doesn't start with 0-6: only quality checked)",
+    "description": "Class role"
+  },
+  "pose-status-error-insecure": {
+    "defaultMessage": "This browser or address can't use the camera. Use Chrome or Edge on an https address.",
+    "description": "Camera error"
+  },
+  "pose-status-error-no-camera": {
+    "defaultMessage": "No camera found.",
+    "description": "Camera error"
+  },
+  "pose-status-error-other": {
+    "defaultMessage": "The camera didn't start: {message}",
+    "description": "Camera error"
+  },
+  "pose-status-error-permission": {
+    "defaultMessage": "Camera permission was denied. Allow the camera in the browser's address bar and try again.",
+    "description": "Camera error"
+  },
+  "pose-status-model": {
+    "defaultMessage": "Loading skeleton model…",
+    "description": "Camera status"
+  },
+  "pose-status-off": {
+    "defaultMessage": "Camera off. New samples have no skeleton.",
+    "description": "Camera status"
+  },
+  "pose-status-permission": {
+    "defaultMessage": "Waiting for camera permission…",
+    "description": "Camera status"
+  },
+  "pose-status-running": {
+    "defaultMessage": "Recording skeletons ({delegate})",
+    "description": "Camera status; delegate is GPU or CPU"
+  },
   "privacy": {
     "defaultMessage": "Privacy policy",
     "description": "Link to view privacy policy"

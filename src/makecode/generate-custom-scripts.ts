@@ -90,6 +90,20 @@ ${createEventListeners(actionNames)}
 `;
 };
 
+/**
+ * Camera skeleton data stays out of MakeCode projects: it would make every
+ * project and HEX file several megabytes larger.
+ */
 export const getDatasetJson = (gs: DatasetEditorJsonFormat) => {
-  return JSON.stringify(gs, null, 2);
+  return JSON.stringify(
+    {
+      ...gs,
+      data: gs.data.map((a) => ({
+        ...a,
+        recordings: a.recordings.map(({ pose: _pose, ...r }) => r),
+      })),
+    },
+    null,
+    2
+  );
 };

@@ -108,7 +108,11 @@ describe("RecordingDialog", () => {
             options,
             signal,
             setState: (state) => act(() => deps.onState(state)),
-            capture: () => act(() => void deps.save({ x: [], y: [], z: [] })),
+            capture: () =>
+              act(
+                () =>
+                  void deps.save({ x: [], y: [], z: [] }, { start: 0, end: 1 })
+              ),
             complete: resolve,
             fail: reject,
           });
