@@ -15,7 +15,7 @@ import {
 } from "./recording-session";
 import { RecordingWindow } from "./store";
 
-const countdownDurations = [1, 500, 500, 500, 1000];
+const countdownDurations = [1, 1000, 1000, 1000];
 const countdownMs = countdownDurations.reduce((a, b) => a + b);
 const sampleIntervalMs = 20;
 
