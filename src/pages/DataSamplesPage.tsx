@@ -6,7 +6,12 @@
  */
 import debounce from "lodash.debounce";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { RiAddLine, RiArrowRightLine } from "react-icons/ri";
+import {
+  RiAddLine,
+  RiArrowRightLine,
+  RiCameraLine,
+  RiUserSearchLine,
+} from "react-icons/ri";
 import { FormattedMessage, IntlFormatters, useIntl } from "react-intl";
 import { useNavigate } from "react-router";
 import { useHasMoved } from "../buffered-data-hooks";
@@ -22,6 +27,9 @@ import DefaultPageLayout, {
   ProjectToolbarItems,
 } from "../components/DefaultPageLayout";
 import LiveGraphPanel from "../components/LiveGraphPanel";
+import PoseCameraPanel from "../components/PoseCameraPanel";
+import PoseReviewDialog from "../components/PoseReviewDialog";
+import { usePoseCamera } from "../pose/pose-hooks";
 import TrainModelDialogs from "../components/TrainModelFlowDialogs";
 import WelcomeDialog from "../components/WelcomeDialog";
 import {
@@ -54,6 +62,10 @@ const DataSamplesPage = () => {
   const projectId = useStore((s) => s.id);
   const [selectedActionIdx, setSelectedActionIdx] = useState<number>(0);
   const navigate = useNavigate();
+  const [isPosePanelOpen, setPosePanelOpen] = useState(false);
+  const [isPoseReviewOpen, setPoseReviewOpen] = useState(false);
+  const poseCameraState = usePoseCamera();
+  const isPoseCameraOn = poseCameraState.status.type === "running";
 
   useEffect(() => {
     if (!projectSessionStorage.getProjectId() || !projectId) {
@@ -202,6 +214,13 @@ const DataSamplesPage = () => {
         />
       )}
       <TrainModelDialogs finalFocusRef={trainButtonRef} />
+      {isPosePanelOpen && (
+        <PoseCameraPanel onClose={() => setPosePanelOpen(false)} />
+      )}
+      <PoseReviewDialog
+        isOpen={isPoseReviewOpen}
+        onClose={() => setPoseReviewOpen(false)}
+      />
       <DefaultPageLayout
         titleId="data-samples-title"
         showProjectName
@@ -225,6 +244,23 @@ const DataSamplesPage = () => {
                   isDisabled={isAddNewActionDisabled}
                 >
                   <FormattedMessage id="add-action-action" />
+                </Button>
+                <Button
+                  variant={isPoseCameraOn ? "primary" : "secondary"}
+                  startIcon={<Icon as={RiCameraLine} />}
+                  onPress={() => setPosePanelOpen((open) => !open)}
+                  aria-expanded={isPosePanelOpen}
+                >
+                  <FormattedMessage
+                    id={isPoseCameraOn ? "pose-button-on" : "pose-button"}
+                  />
+                </Button>
+                <Button
+                  variant="secondary"
+                  startIcon={<Icon as={RiUserSearchLine} />}
+                  onPress={() => setPoseReviewOpen(true)}
+                >
+                  <FormattedMessage id="pose-review-button" />
                 </Button>
               </HStack>
               {dataSamplesHint?.type === "add-action" && (

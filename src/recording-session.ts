@@ -36,7 +36,7 @@ export interface RecordingSessionDeps {
   /**
    * Called as each recording is captured, without waiting for earlier saves.
    */
-  save(data: XYZData): Promise<void>;
+  save(data: XYZData, window: RecordingWindow): Promise<void>;
   onState(state: RecordingSessionState): void;
   onProgress(percentage: number): void;
   recordingStarted(window: RecordingWindow): void;
@@ -117,7 +117,7 @@ export const runRecordingSession = async (
       if (data.x.length < deps.dataWindow.minSamples) {
         throw new InsufficientDataError();
       }
-      saves.push(deps.save(data));
+      saves.push(deps.save(data, window));
       capturing = undefined;
       previousEnd = continuous ? window.end : undefined;
     }

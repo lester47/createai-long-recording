@@ -28,6 +28,9 @@ import {
   sleep,
 } from "../recording-session";
 import { useStore } from "../store";
+import { poseCamera } from "../pose/pose-camera";
+import { useLivePoseCanvas, usePoseCamera } from "../pose/pose-hooks";
+import { PoseSummary } from "../pose/pose-metrics";
 
 interface CountdownStage {
   value: string | number;
@@ -88,6 +91,11 @@ const RecordingDialog = ({
   const { recordingsToCapture } = recordingOptions;
   const [state, setState] = useState<RecordingSessionState | undefined>();
   const [progress, setProgress] = useState(0);
+  const poseState = usePoseCamera();
+  const isCameraOn = poseState.status.type === "running";
+  const [lastPose, setLastPose] = useState<PoseSummary | null>();
+  const poseCanvasRef = useRef<HTMLCanvasElement>(null);
+  useLivePoseCanvas(poseCanvasRef);
   const stopRef = useRef<() => void>(undefined);
   const stop = () => stopRef.current?.();
 
@@ -104,14 +112,20 @@ const RecordingDialog = ({
           buffer: bufferedData,
           dataWindow,
           countdownDurations: countdownStages.map((s) => s.duration),
-          save(data) {
+          async save(data, window) {
             const id = uuid();
             recordingIds.push(id);
+            const createdAt = Date.now();
+            // Camera frames arrive slightly after they're captured.
+            await poseCamera.waitForFramesUntil(window.end - 40);
+            const pose = poseCamera.getRecordingPose(window);
+            setLastPose(pose?.summary ?? null);
             return addActionRecording(actionId, {
               id,
               data,
-              createdAt: Date.now(),
+              createdAt,
               duration: dataWindow.duration,
+              ...(pose ? { pose } : {}),
             });
           },
           onState: setState,
@@ -170,6 +184,7 @@ const RecordingDialog = ({
       controller.abort();
       setState(undefined);
       setProgress(0);
+      setLastPose(undefined);
     };
   }, [isOpen]);
 
@@ -252,6 +267,40 @@ const RecordingDialog = ({
             }}
             barCss={{ bg: "red.500" }}
           />
+          {isCameraOn && (
+            <VStack gap={1}>
+              <canvas
+                ref={poseCanvasRef}
+                aria-hidden="true"
+                style={{ width: "240px", borderRadius: "8px" }}
+              />
+              {lastPose !== undefined && (
+                <Text
+                  role="status"
+                  css={{
+                    fontSize: "sm",
+                    color:
+                      lastPose && lastPose.quality === "ok"
+                        ? "green.700"
+                        : "red.600",
+                  }}
+                >
+                  <FormattedMessage
+                    id={
+                      !lastPose
+                        ? "pose-recording-none"
+                        : lastPose.quality === "ok"
+                        ? "pose-recording-ok"
+                        : `pose-quality-${lastPose.quality}`
+                    }
+                    values={{
+                      percent: Math.round((lastPose?.detectedRatio ?? 0) * 100),
+                    }}
+                  />
+                </Text>
+              )}
+            </VStack>
+          )}
         </VStack>
       </ModalBody>
       <ModalFooter css={{ justifyContent: "center", pb: 7, pt: 2 }}>

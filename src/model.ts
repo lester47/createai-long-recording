@@ -9,6 +9,7 @@ import type * as tf from "@tensorflow/tfjs";
 import { SpotlightStyle } from "./pages/TourOverlay";
 import { ModalSize } from "@microbit/ui";
 import { MakeCodeIcon } from "./utils/icons";
+import type { RecordingPose } from "./pose/pose-metrics";
 
 /**
  * A trained model as plain, structured-cloneable data. The live
@@ -37,6 +38,12 @@ export interface RecordingData {
    * Absent for recordings made before recording length was configurable.
    */
   duration?: number;
+  /**
+   * Camera skeleton recorded in sync with the samples, when the camera was on.
+   * Kept in the browser and in exported data samples, but not in MakeCode
+   * projects.
+   */
+  pose?: RecordingPose;
 }
 
 export interface Action {
