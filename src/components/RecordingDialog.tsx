@@ -77,16 +77,14 @@ const RecordingDialog = ({
       // Empty string state added to countdown because aria-live role region
       // reads dynamic changes to region and not the initial contents.
       { value: "", duration: 1, fontSize: "8xl" },
-      { value: 3, duration: 500, fontSize: "8xl" },
-      { value: 2, duration: 500, fontSize: "8xl" },
-      { value: 1, duration: 500, fontSize: "8xl" },
-      {
-        value: intl.formatMessage({ id: "go-action" }),
-        duration: 1000,
-        fontSize: "6xl",
-      },
+      // Same rhythm as the pxt-fh-coach extension on the micro:bit: 3, 2, 1
+      // for 1 s each, then recording starts at once (no "Go" pause), so a
+      // swing is timed the same way when recording and when coaching.
+      { value: 3, duration: 1000, fontSize: "8xl" },
+      { value: 2, duration: 1000, fontSize: "8xl" },
+      { value: 1, duration: 1000, fontSize: "8xl" },
     ],
-    [intl]
+    []
   );
   const { recordingsToCapture } = recordingOptions;
   const [state, setState] = useState<RecordingSessionState | undefined>();
